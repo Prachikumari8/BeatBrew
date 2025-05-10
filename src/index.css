@@ -1,0 +1,154 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 240 10% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 240 10% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 262 83% 74%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 262 35% 54%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 240 5% 25%;
+    --muted-foreground: 215 20% 75%;
+
+    --accent: 262 83% 74%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 240 5% 26%;
+    --input: 240 5% 26%;
+    --ring: 262 83% 74%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 240 10% 9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 262 83% 74%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 240 5% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 240 5% 26%;
+    --sidebar-ring: 262 83% 74%;
+  }
+
+  /* Light mode values */
+  .light-mode {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    
+    --card: 0 0% 98%;
+    --card-foreground: 240 10% 3.9%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    
+    --primary: 262 60% 60%;
+    --primary-foreground: 0 0% 98%;
+    
+    --secondary: 262 30% 50%;
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: 240 5% 90%;
+    --muted-foreground: 240 3.8% 46.1%;
+    
+    --accent: 262 60% 60%;
+    --accent-foreground: 0 0% 98%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 240 5% 84%;
+    --input: 240 5% 84%;
+    --ring: 262 83% 74%;
+    
+    --sidebar-background: 0 0% 96%;
+    --sidebar-foreground: 240 10% 3.9%;
+    --sidebar-primary: 262 60% 60%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 5% 90%;
+    --sidebar-accent-foreground: 240 10% 3.9%;
+    --sidebar-border: 240 5% 84%;
+    --sidebar-ring: 262 60% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Custom scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+}
+
+/* Custom classes for our music app */
+@layer components {
+  .music-container {
+    @apply w-full h-screen flex flex-col overflow-hidden;
+  }
+  
+  .main-content {
+    @apply flex-1 overflow-y-auto px-4 md:px-6 py-6;
+  }
+  
+  .music-card {
+    @apply bg-card rounded-lg p-4 hover:bg-muted/40 transition-colors duration-200 cursor-pointer border border-white/5 shadow-lg shadow-black/20;
+  }
+  
+  .light-mode .music-card {
+    @apply border-black/5 shadow-black/10;
+  }
+  
+  .song-row {
+    @apply flex items-center gap-4 p-3 hover:bg-muted/40 rounded-md transition-all cursor-pointer;
+  }
+  
+  .song-row.active {
+    @apply bg-primary/20 hover:bg-primary/30;
+  }
+  
+  .glass-effect {
+    @apply bg-card/70 backdrop-blur-md border border-white/10;
+  }
+  
+  .light-mode .glass-effect {
+    @apply border-black/10;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-music-primary to-music-light bg-clip-text text-transparent;
+  }
+}
